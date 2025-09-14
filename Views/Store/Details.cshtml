@@ -1,0 +1,26 @@
+﻿@model MvcMusicStore.Models.Album
+@{
+    ViewBag.Title = "Album - "+Model.Title;
+}
+<h2>@Model.Title</h2>
+<p>
+    <img alt="@Model.Title" src="/Images/placeholder.gif" />
+</p>
+<div id="album-details">
+    <p>
+        <em>Жанр:</em>
+        @Model.Genre.Name
+    </p>
+    <p>
+        <em>Исполнитель:</em>
+        @Model.Artist.Name
+    </p>
+    <p>
+        <em>Цена:</em>
+        @String.Format("{0:F}", Model.Price)
+    </p>
+    <p class="button">
+        @Html.ActionLink("Добавить в корзину    ", "AddToCart", "ShoppingCart", new { id = Model.AlbumId }, "")
+    </p>
+</div>
+

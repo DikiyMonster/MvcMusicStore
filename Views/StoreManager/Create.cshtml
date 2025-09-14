@@ -1,0 +1,67 @@
+﻿@model MvcMusicStore.Models.Album
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Создавать</h1>
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true)
+    <fieldset>
+        <legend>Альбом</legend>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.GenreId, "Жанр")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownListFor(model => model.GenreId, ViewData["GenreId"] as SelectList, "Выберите жанр")
+            @Html.ValidationMessageFor(model => model.GenreId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.ArtistId, "Исполнитель")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownListFor(model => model.GenreId, ViewData["ArtistId"] as SelectList, "Выберите исполнителя")
+            @Html.ValidationMessageFor(model => model.ArtistId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Title, "Название альбома")
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Title)
+            @Html.ValidationMessageFor(model => model.Title)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Price, "Цена")
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Price)
+            @Html.ValidationMessageFor(model => model.Price)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.AlbumArtUrl, "URL обложки альбома")
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.AlbumArtUrl)
+            @Html.ValidationMessageFor(model => model.AlbumArtUrl)
+        </div>
+
+        <p>
+            <input type="submit" value="Создать" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Вернуться к списку", "Index")
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

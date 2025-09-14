@@ -1,0 +1,44 @@
+﻿@model MvcMusicStore.ViewModels.LoginViewModel
+@{
+    ViewBag.Title = "Login";
+}
+
+<h2>Вход в приложение</h2>
+
+<form method="post" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">
+
+    @Html.ValidationSummary(true, "Вход не удался. Исправьте ошибки и попробуйте еще раз.")
+    @using (Html.BeginForm())
+    {
+        <div>
+            <fieldset>
+                <legend>Введите Email и Пароль</legend>
+
+                <div class="editor-label">
+                    @Html.LabelFor(m => m.Email)
+                </div>
+                <div class="editor-field">
+                    @Html.TextBoxFor(m => m.Email)
+                    @Html.ValidationMessageFor(m => m.Email)
+                </div>
+
+                <div class="editor-label">
+                    @Html.LabelFor(m => m.Password)
+                </div>
+                <div class="editor-field">
+                    @Html.PasswordFor(m => m.Password)
+                    @Html.ValidationMessageFor(m => m.Password)
+                </div>
+
+                <div class="editor-label">
+                    @Html.CheckBoxFor(m => m.RememberMe)
+                    @Html.LabelFor(m => m.RememberMe)
+                </div>
+
+                <p>
+                    <input type="submit" value="Войти" />
+                </p>
+            </fieldset>
+        </div>
+    }
+</form>

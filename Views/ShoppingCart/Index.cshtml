@@ -1,0 +1,59 @@
+﻿@model MvcMusicStore.ViewModels.ShoppingCartViewModel
+@{
+    ViewBag.Title = "Shopping Cart";
+}
+
+<h3>
+    <em>Обзор</em> ваша корзина:
+</h3>
+<p class="button">
+    @Html.ActionLink("Оформить заказ>>", "AddressAndPayment", "Checkout")
+</p>
+<div id="update-message">
+</div>
+<table>
+    <tr>
+        <th>
+            Название альбома
+        </th>
+        <th>
+            Цена
+        </th>
+        <th>
+            Количество
+        </th>
+        <th></th>
+    </tr>
+    @foreach (var item in Model.CartItems)
+    {
+        <tr id="row-@item.RecordId">
+            <td>
+                @Html.ActionLink(item.Album.Title, "Details", "Store", new { id = item.AlbumId }, null)
+            </td>
+            <td>
+                @item.Album.Price
+            </td>
+            <td id="item-count-@item.RecordId">
+                @item.Count
+            </td>
+            <td>
+                <form action="@Url.Action("RemoveFromCart", "ShoppingCart", new { id = item.RecordId })" method="post" onsubmit="return confirm('Вы уверены, что хотите удалить этот элемент?');" style="display:inline;">
+                    <input type="submit" value="Удалить из корзины" />
+                </form>
+            </td>
+        </tr>
+    }
+    <tr>
+        <td>
+            Общий
+        </td>
+        <td>
+        </td>
+        <td>
+        </td>
+        <td id="cart-total">
+            @Model.CartTotal
+        </td>
+    </tr>
+</table>
+

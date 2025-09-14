@@ -1,0 +1,40 @@
+﻿@model MvcMusicStore.Models.Album
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h2>Подробности</h2>
+
+<fieldset>
+    <legend>Альбом</legend>
+
+    <div class="display-label">Жанр</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Genre.Name)
+    </div>
+
+    <div class="display-label">Артист</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Artist.Name)
+    </div>
+
+    <div class="display-label">Название</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Title)
+    </div>
+
+    <div class="display-label">Цена</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Price)
+    </div>
+
+    <div class="display-label">URL-адрес обложки альбома</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.AlbumArtUrl)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Редактировать", "Edit", new { id = Model.AlbumId }) |
+    @Html.ActionLink("Вернуться к списку", "Index")
+</p>

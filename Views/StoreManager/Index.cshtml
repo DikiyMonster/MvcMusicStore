@@ -1,0 +1,59 @@
+﻿@model IEnumerable<MvcMusicStore.Models.Album>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Каталог</h1>
+
+<p>
+    <a asp-action="Create">Создать новый</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Жанр
+            </th>
+            <th>
+                Артист
+            </th>
+            <th>
+                Название
+            </th>
+            <th>
+                Цена
+            </th>
+            <th>
+                URL-адрес обложки альбома
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Genre.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Artist.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AlbumArtUrl)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.AlbumId">Редактировать</a> |
+                    <a asp-action="Details" asp-route-id="@item.AlbumId">Подробности</a> |
+                    <a asp-action="Delete" asp-route-id="@item.AlbumId">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

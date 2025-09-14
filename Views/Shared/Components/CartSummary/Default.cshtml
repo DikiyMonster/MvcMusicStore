@@ -1,0 +1,4 @@
+﻿@{
+    var cartCount = ViewData["CartCount"] ?? 0;
+}
+    <a href="@Url.Action("Index", "ShoppingCart")">Корзина (@(cartCount))</a>

@@ -1,0 +1,23 @@
+﻿@model MvcMusicStore.Models.Album
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h2>Удалить подтверждение</h2>
+
+<p>
+    Вы уверены, что хотите удалить альбом под названием
+    <strong>@Model.Title</strong>?
+</p>
+
+@using (Html.BeginForm())
+{
+    <p>
+        <input type="submit" value="Удалить" />
+    </p>
+    <p>
+        @Html.ActionLink("Вернуться к списку", "Index")
+    </p>
+
+}

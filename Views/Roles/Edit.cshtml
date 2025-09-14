@@ -1,0 +1,27 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model MvcMusicStore.ViewModels.ChangeRoleViewModel
+
+<h2>Изменение ролей для пользователя @Model.UserEmail</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.Hidden("userId", Model.UserId)
+
+    <fieldset>
+        <legend>Доступные роли</legend>
+        <div class="form-group">
+            @foreach (IdentityRole role in Model.AllRoles)
+            {
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" name="roles" value="@role.Name"
+                    @(Model.UserRoles.Contains(role.Name) ? "checked=\"checked\"" : "") />
+                    <label class="form-check-label">@role.Name</label>
+                </div>
+            }
+        </div>
+
+        <p>
+            <input type="submit" value="Сохранить" class="btn btn-primary" />
+        </p>
+    </fieldset>
+}
